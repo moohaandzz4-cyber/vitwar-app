@@ -37,12 +37,12 @@ jobs:
             adb shell input swipe 540 1400 540 400
             sleep 4
             adb exec-out screencap -p > shot-2.png
+            bash ci/order.sh || true
             adb logcat -d -s AndroidRuntime:E FirebaseFirestore:E > logcat.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: emulator-shots
           path: |
-            shot-1.png
-            shot-2.png
+            *.png
             logcat.txt
