@@ -17,7 +17,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.*
@@ -175,7 +174,7 @@ fun HomeScreen(cats: List<Cat>, items: List<Item>, activeCat: String?, onCat: (S
                 }
             }
         }
-        items(shown) { it -> ItemCard(it) { onItem(it) } }
+        items(shown) { item -> ItemCard(item) { onItem(item) } }
         if (shown.isEmpty()) item {
             Text("جاري التحميل…", color = Muted, modifier = Modifier.fillMaxWidth().padding(40.dp), textAlign = TextAlign.Center)
         }
@@ -342,7 +341,7 @@ fun CartSheet(st: AppState, onDismiss: () -> Unit, onCheckout: () -> Unit) {
                         Icon(Icons.Filled.Add, null, tint = Maroon)
                     }
                 }
-                Divider(color = Maroon.copy(alpha = 0.08f))
+                HorizontalDivider(color = Maroon.copy(alpha = 0.08f))
             }
             Spacer(Modifier.height(14.dp))
             Row(Modifier.fillMaxWidth()) {
@@ -496,7 +495,7 @@ fun TrackScreen(st: AppState) {
             }
         }
         Spacer(Modifier.height(16.dp))
-        Divider(color = Maroon.copy(alpha = 0.1f))
+        HorizontalDivider(color = Maroon.copy(alpha = 0.1f))
         Spacer(Modifier.height(12.dp))
         val items = order["items"] as? List<*>
         items?.forEach { raw ->
