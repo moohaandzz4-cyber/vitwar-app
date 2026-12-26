@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "282019448619",
+    "project_id": "mohand-e526f",
+    "storage_bucket": "mohand-e526f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:282019448619:android:1cfcb2f34e04211b14e76e",
+        "android_client_info": {
+          "package_name": "com.vitwar.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQoQsk6VLiTpAZF6-tnEEatcrhjaWQPMc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
