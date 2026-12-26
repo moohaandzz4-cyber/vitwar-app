@@ -7,6 +7,7 @@ import com.google.firebase.firestore.Query
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
 data class Cat(val id: String, val ar: String, val img: String, val order: Int)
@@ -74,7 +75,7 @@ object Repo {
     }
 
     private fun <T> flowMap(src: Flow<List<Map<String, Any?>>>, f: (Map<String, Any?>) -> T): Flow<List<T>> =
-        kotlinx.coroutines.flow.map(src) { list -> list.map(f) }
+        src.map { list: List<Map<String, Any?>> -> list.map(f) }
 
     private fun Map<String, Any?>.s(k: String) = this[k] as? String ?: ""
     private fun Map<String, Any?>.i(k: String) = (this[k] as? Number)?.toInt() ?: 0
