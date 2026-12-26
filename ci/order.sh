@@ -30,21 +30,33 @@ type_into() { # $1 label substring, $2 value, $3 tag
 
 adb shell am force-stop $PKG
 adb shell am start -n $PKG/.MainActivity
-sleep 14
+sleep 16
 shot step1-home
 
-tap_text "لوتس" 2 && shot step2-item
+tap_text "لوتس آند نوتيلا" 2 || tap_text "لوتس" 2
+shot step2-item
+
+# the sheet scrolls: bring the add button up
+adb shell input swipe 160 520 160 220
+sleep 1
+adb shell input swipe 160 520 160 300
+sleep 1
 tap_text "أضف للسلة" 3 && shot step3-added
-tap_text "كمّل الطلب" 4 && shot step4-checkout
-type_into "الاسم" "Instinct" 5
-type_into "الموبايل" "01000000000" 6
-type_into "العنوان" "Cairo" 7
+sleep 1
+
+tap_text "السلة" 4 && shot step4-cart
+tap_text "كمّل الطلب" 5 && shot step5-checkout
+
+type_into "الاسم" "Instinct" 6
+type_into "الموبايل" "01000000000" 7
+type_into "العنوان" "Cairo" 8
 adb shell input keyevent 111
 sleep 1
-shot step5-filled
-adb shell input swipe 160 500 160 250
+adb shell input swipe 160 520 160 260
 sleep 1
-tap_text "أكّد الطلب" 8 && shot step6-submitted
-sleep 6
-shot step7-tracking
+shot step6-filled
+
+tap_text "أكّد الطلب" 9 && shot step7-submitted
+sleep 8
+shot step8-tracking
 echo "=== DONE ==="
